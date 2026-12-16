@@ -30,7 +30,8 @@
 │   └── ...
 ├── .local/state/dms/session.json   # greeter 同步使用的 DMS 状态
 ├── .cache/dms/dms-colors.json      # greeter 同步使用的 DMS 配色
-└── .var/app/org.fcitx.Fcitx5/      # Fcitx5 Flatpak 配置
+├── .var/app/org.fcitx.Fcitx5/      # Fcitx5 Flatpak 配置
+└── etc/opt/chrome/policies/managed/proxy.json  # Flatpak Chrome 强制代理策略
 ```
 
 ## 环境要求
@@ -90,7 +91,7 @@ sudo reboot
 2. 安装 niri、DMS、ghostty、zsh、yazi、ffmpeg、7zip、剪贴板工具、AMD GPU 固件、Flatpak、IBus 等依赖
 3. 下载 zoxide 和 JetBrainsMono Nerd Font
 4. 运行 `dms setup` 生成 niri / DMS / ghostty 基础配置
-5. 通过 Flatpak 安装 Fcitx5 + 中文输入法插件，使用宿主 Wayland socket 启动 Fcitx5 以启用原生 Wayland 输入法弹窗（光标附近跟随），并配置 IBus 回退、拼音配置和自启动
+5. 通过 Flatpak 安装 Fcitx5 + 中文输入法插件和 Google Chrome，使用宿主 Wayland socket 启动 Fcitx5 以启用原生 Wayland 输入法弹窗（光标附近跟随），并配置 IBus 回退、拼音配置和自启动
 6. 安装 zsh、Oh My Zsh 及插件（`fzf`、`zsh-autosuggestions`、`zsh-completions`、`zsh-history-substring-search`、`zsh-syntax-highlighting`），初始化 zoxide，并把默认 shell 设置为 zsh
 7. 提示输入 mihomo 订阅地址和 secret，部署 dotfile 并替换 `__SUBSCRIPTION_URL__` / `__MIHOMO_SECRET__`
 8. 下载 mihomo 二进制、Geo 数据库和 metacubexd 面板，启用 `mihomo.service`

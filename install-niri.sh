@@ -26,7 +26,7 @@ usage() {
      Nerd Font 等依赖，以及 AMD GPU 固件、Mesa、PipeWire、XWayland 支持等
   3. 把当前用户加入 video、render 组
   4. 运行 dms setup 生成 niri + DMS + ghostty 基础配置
-  5. 安装 Flatpak、IBus 桥接模块，并通过 Flatpak 安装 Fcitx5 + 中文输入法插件
+  5. 安装 Flatpak、IBus 桥接模块，并通过 Flatpak 安装 Fcitx5 + 中文输入法插件和 Google Chrome
   6. 安装 zsh、Oh My Zsh 及其插件，并设置默认 shell 为 zsh
   7. 提示输入 Mihomo 订阅地址与控制面板 secret，部署 .dotfile 配置（含 .zshrc/.zprofile）并替换占位符
   8. 下载安装 mihomo 二进制、Geo 数据库、metacubexd 面板并启用 mihomo.service
@@ -154,6 +154,7 @@ echo "[5/10] 安装并配置中文输入法（Fcitx5 Flatpak + IBus 桥接）"
 # Rocky Linux 10 / EL10 软件源目前没有 fcitx5，使用 Flatpak 版本
 flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 flatpak install --user -y flathub org.fcitx.Fcitx5 org.fcitx.Fcitx5.Addon.ChineseAddons
+flatpak install --user -y flathub com.google.Chrome
 
 NIRI_CONFIG="${HOME}/.config/niri/config.kdl"
 if [[ -f "$NIRI_CONFIG" ]]; then
