@@ -113,5 +113,7 @@
   ],
   "fontFamily": "Maple Mono Normal NL NF CN",
   "monoFontFamily": "Maple Mono Normal NL NF CN",
-  "displayFontFamily": "Maple Mono Normal NL NF CN"
+  "displayFontFamily": "Maple Mono Normal NL NF CN",
+  "lockScreenFontFamily": "Maple Mono Normal NL NF CN",
+  "notepadFontFamily": "Maple Mono Normal NL NF CN"
 }
