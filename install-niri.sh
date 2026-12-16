@@ -293,6 +293,9 @@ for f in .zshrc .zprofile .zshrc.pre-oh-my-zsh; do
         cp "${SCRIPT_DIR}/${f}" "${HOME}/${f}"
     fi
 done
+if command -v fc-cache >/dev/null 2>&1; then
+    fc-cache -f >/dev/null 2>&1 || true
+fi
 
 MIHOMO_CONFIG="${HOME}/.config/mihomo/config.yaml"
 if [[ -f "$MIHOMO_CONFIG" ]]; then
