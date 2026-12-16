@@ -351,10 +351,16 @@ if [[ -f "$MIHOMO_CONFIG" ]]; then
     fi
 fi
 
-if [[ -f "${SCRIPT_DIR}/etc/opt/chrome/policies/managed/proxy.json" ]]; then
-    sudo install -Dm644 \
-        "${SCRIPT_DIR}/etc/opt/chrome/policies/managed/proxy.json" \
-        /etc/opt/chrome/policies/managed/proxy.json
+if [[ -d "${SCRIPT_DIR}/etc/opt/chrome/policies/managed" ]]; then
+    mkdir -p "${HOME}/Downloads"
+    sudo install -d -m755 /etc/opt/chrome/policies/managed
+    escaped_home="$(printf '%s' "$HOME" | sed -e 's/[\\&|]/\\&/g')"
+    for policy in "${SCRIPT_DIR}/etc/opt/chrome/policies/managed"/*.json; do
+        [[ -f "$policy" ]] || continue
+        sed "s|__HOME__|${escaped_home}|g" "$policy" \
+            | sudo tee "/etc/opt/chrome/policies/managed/$(basename "$policy")" >/dev/null
+        sudo chmod 0644 "/etc/opt/chrome/policies/managed/$(basename "$policy")"
+    done
 fi
 
 echo
