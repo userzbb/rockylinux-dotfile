@@ -1,8 +1,18 @@
 {
+  "materialWallpapers": {
+    "": {
+      "shared": {
+        "preset": "bloom",
+        "seed": "#d0bcff"
+      }
+    }
+  },
+  "wallpaperPath": "/home/miku/Downloads/konata-izumi-qe.jpg",
   "repoMoveNoticeVersion": "v2.1.2",
   "terminalOverride": "ghostty",
-  "launcherLastQuery": "se",
   "launcherQueryHistory": [
+    "a",
+    "fci",
     "se"
   ],
   "configVersion": 7

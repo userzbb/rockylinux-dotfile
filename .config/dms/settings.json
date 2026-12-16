@@ -115,5 +115,7 @@
   "monoFontFamily": "Maple Mono Normal NL NF CN",
   "displayFontFamily": "Maple Mono Normal NL NF CN",
   "lockScreenFontFamily": "Maple Mono Normal NL NF CN",
-  "notepadFontFamily": "Maple Mono Normal NL NF CN"
+  "notepadFontFamily": "Maple Mono Normal NL NF CN",
+  "launchPrefix": "",
+  "lockScreenWallpaperPath": "/home/miku/Downloads/konata-izumi-qe.jpg"
 }
