@@ -158,7 +158,7 @@ flatpak install --user -y flathub org.fcitx.Fcitx5 org.fcitx.Fcitx5.Addon.Chines
 NIRI_CONFIG="${HOME}/.config/niri/config.kdl"
 if [[ -f "$NIRI_CONFIG" ]]; then
     if ! grep -q 'XMODIFIERS' "$NIRI_CONFIG" && grep -q '^environment {' "$NIRI_CONFIG"; then
-        sed -i '/^environment {/a\  XMODIFIERS "@im=ibus"\n  GTK_IM_MODULE "ibus"\n  QT_IM_MODULE "ibus"\n  SDL_IM_MODULE "ibus"' "$NIRI_CONFIG"
+        sed -i '/^environment {/a\  XMODIFIERS "@im=fcitx"\n  GTK_IM_MODULE "wayland"\n  QT_IM_MODULE "wayland"\n  SDL_IM_MODULE "ibus"' "$NIRI_CONFIG"
     fi
     if ! grep -q 'http_proxy' "$NIRI_CONFIG" && grep -q '^environment {' "$NIRI_CONFIG"; then
         sed -i '/^environment {/a\  http_proxy "http://127.0.0.1:7890"\n  https_proxy "http://127.0.0.1:7890"\n  no_proxy "localhost,127.0.0.1,::1"' "$NIRI_CONFIG"
@@ -167,9 +167,9 @@ fi
 
 mkdir -p "${HOME}/.config/environment.d"
 cat > "${HOME}/.config/environment.d/90-ibus.conf" <<'EOF'
-XMODIFIERS=@im=ibus
-GTK_IM_MODULE=ibus
-QT_IM_MODULE=ibus
+XMODIFIERS=@im=fcitx
+GTK_IM_MODULE=wayland
+QT_IM_MODULE=wayland
 SDL_IM_MODULE=ibus
 EOF
 
@@ -202,10 +202,38 @@ exec flatpak run --command=fcitx5-remote org.fcitx.Fcitx5 "$@"
 EOF
 sudo chmod 0755 /usr/local/bin/fcitx5-remote
 
+# 通过宿主 Wayland socket 启动 Flatpak Fcitx5，使其能使用 input-method-v2
+sudo tee /usr/local/bin/fcitx5-flatpak >/dev/null <<'EOF'
+#!/usr/bin/env python3
+import os, socket
+
+cmd = ["/usr/bin/flatpak", "run", "--branch=stable", "--arch=x86_64",
+       "--command=/app/bin/fcitx5", "org.fcitx.Fcitx5"]
+display = os.environ.get("WAYLAND_DISPLAY")
+runtime = os.environ.get("XDG_RUNTIME_DIR")
+if not display or not runtime:
+    os.execv(cmd[0], cmd)
+
+path = display if display.startswith("/") else os.path.join(runtime, display)
+sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+try:
+    sock.connect(path)
+except OSError:
+    os.execv(cmd[0], cmd)
+
+os.set_inheritable(sock.fileno(), True)
+env = os.environ.copy()
+env["WAYLAND_SOCKET"] = str(sock.fileno())
+os.execvpe(cmd[0], cmd, env)
+EOF
+sudo chmod 0755 /usr/local/bin/fcitx5-flatpak
+
 mkdir -p "${HOME}/.config/autostart"
 FCITX_DESKTOP="${HOME}/.local/share/flatpak/exports/share/applications/org.fcitx.Fcitx5.desktop"
 if [[ -f "$FCITX_DESKTOP" ]]; then
     cp "$FCITX_DESKTOP" "${HOME}/.config/autostart/org.fcitx.Fcitx5.desktop"
+    sed -i 's|^Exec=.*|Exec=/usr/local/bin/fcitx5-flatpak|' "${HOME}/.config/autostart/org.fcitx.Fcitx5.desktop"
+    chmod 0644 "${HOME}/.config/autostart/org.fcitx.Fcitx5.desktop"
 else
     echo "警告: 未找到 $FCITX_DESKTOP，Fcitx5 可能未正确安装" >&2
 fi

@@ -164,9 +164,9 @@ overview {
 // This line starts waybar, a commonly used bar for Wayland compositors.
 environment {
   XDG_CURRENT_DESKTOP "niri"
-  XMODIFIERS "@im=ibus"
-  GTK_IM_MODULE "ibus"
-  QT_IM_MODULE "ibus"
+  XMODIFIERS "@im=fcitx"
+  GTK_IM_MODULE "wayland"
+  QT_IM_MODULE "wayland"
   SDL_IM_MODULE "ibus"
   http_proxy "http://127.0.0.1:7890"
   https_proxy "http://127.0.0.1:7890"
