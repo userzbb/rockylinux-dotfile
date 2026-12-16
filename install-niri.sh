@@ -240,6 +240,13 @@ fi
 
 echo
 echo "[7/10] 输入 Mihomo 订阅地址 / secret 并部署 dotfile 配置"
+MIHOMO_ENV_FILE="${SCRIPT_DIR}/.config/mihomo/.env"
+if [[ -f "$MIHOMO_ENV_FILE" ]]; then
+    set -a
+    # shellcheck disable=SC1090
+    . "$MIHOMO_ENV_FILE"
+    set +a
+fi
 MIHOMO_SUBSCRIPTION_URL="${MIHOMO_SUBSCRIPTION_URL:-}"
 if [[ -z "$MIHOMO_SUBSCRIPTION_URL" ]]; then
     if [[ -t 0 ]]; then

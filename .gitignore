@@ -2,3 +2,8 @@
 *.swp
 *.swo
 .DS_Store
+
+# Local-only mihomo subscription URL, secret, and node cache
+.config/mihomo/.env
+.config/mihomo/proxies.yaml
+.config/mihomo/config.local.yaml

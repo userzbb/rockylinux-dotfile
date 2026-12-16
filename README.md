@@ -103,6 +103,10 @@ The system will boot into the greetd + dms-greeter login screen, then log into n
   - `__MIHOMO_SECRET__`
 - The installer substitutes these at deployment time.
 - The current live `~/.config/mihomo/config.yaml` is not part of this repository.
+- Local-only values are kept in ignored files:
+  - `.config/mihomo/.env` — `MIHOMO_SUBSCRIPTION_URL` and `MIHOMO_SECRET`
+  - `.config/mihomo/proxies.yaml` — cached provider nodes
+- `install-niri.sh` automatically loads `.config/mihomo/.env` when present, so local reinstalls do not prompt for the subscription URL or secret.
 
 ## Notes
 
