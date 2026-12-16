@@ -90,7 +90,7 @@ sudo reboot
 2. 安装 niri、DMS、ghostty、zsh、yazi、ffmpeg、7zip、剪贴板工具、AMD GPU 固件、Flatpak、IBus 等依赖
 3. 下载 zoxide 和 JetBrainsMono Nerd Font
 4. 运行 `dms setup` 生成 niri / DMS / ghostty 基础配置
-5. 通过 Flatpak 安装 Fcitx5 + 中文输入法插件，配置 IBus 桥接、拼音配置和自启动
+5. 通过 Flatpak 安装 Fcitx5 + 中文输入法插件，配置 Wayland text-input-v3 输入法环境、XWayland/IBus 回退、拼音配置和自启动
 6. 安装 zsh、Oh My Zsh 及插件（`fzf`、`zsh-autosuggestions`、`zsh-completions`、`zsh-history-substring-search`、`zsh-syntax-highlighting`），初始化 zoxide，并把默认 shell 设置为 zsh
 7. 提示输入 mihomo 订阅地址和 secret，部署 dotfile 并替换 `__SUBSCRIPTION_URL__` / `__MIHOMO_SECRET__`
 8. 下载 mihomo 二进制、Geo 数据库和 metacubexd 面板，启用 `mihomo.service`
