@@ -1,0 +1,4 @@
+*.backup*
+*.swp
+*.swo
+.DS_Store
