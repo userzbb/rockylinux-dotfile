@@ -158,7 +158,7 @@ flatpak install --user -y flathub org.fcitx.Fcitx5 org.fcitx.Fcitx5.Addon.Chines
 NIRI_CONFIG="${HOME}/.config/niri/config.kdl"
 if [[ -f "$NIRI_CONFIG" ]]; then
     if ! grep -q 'XMODIFIERS' "$NIRI_CONFIG" && grep -q '^environment {' "$NIRI_CONFIG"; then
-        sed -i '/^environment {/a\  XMODIFIERS "@im=ibus"\n  GTK_IM_MODULE "wayland"\n  QT_IM_MODULE "wayland"\n  SDL_IM_MODULE "ibus"' "$NIRI_CONFIG"
+        sed -i '/^environment {/a\  XMODIFIERS "@im=ibus"\n  GTK_IM_MODULE "ibus"\n  QT_IM_MODULE "ibus"\n  SDL_IM_MODULE "ibus"' "$NIRI_CONFIG"
     fi
     if ! grep -q 'http_proxy' "$NIRI_CONFIG" && grep -q '^environment {' "$NIRI_CONFIG"; then
         sed -i '/^environment {/a\  http_proxy "http://127.0.0.1:7890"\n  https_proxy "http://127.0.0.1:7890"\n  no_proxy "localhost,127.0.0.1,::1"' "$NIRI_CONFIG"
@@ -168,6 +168,8 @@ fi
 mkdir -p "${HOME}/.config/environment.d"
 cat > "${HOME}/.config/environment.d/90-ibus.conf" <<'EOF'
 XMODIFIERS=@im=ibus
+GTK_IM_MODULE=ibus
+QT_IM_MODULE=ibus
 SDL_IM_MODULE=ibus
 EOF
 
