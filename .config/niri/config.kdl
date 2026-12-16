@@ -259,6 +259,13 @@ window-rule {
     match app-id="zoom"
     open-floating true
 }
+
+// Fcitx5 XWayland candidate window must stay floating, not tile.
+window-rule {
+    match app-id="^fcitx$" title="^Fcitx5 Input Window$"
+    open-floating true
+    open-focused false
+}
 debug {
     honor-xdg-activation-with-invalid-serial
 }
