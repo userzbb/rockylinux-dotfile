@@ -127,3 +127,4 @@ sudo reboot
   - HTTP：`127.0.0.1:7890`
   - SOCKS：`127.0.0.1:7891`
   - 控制面板：`http://127.0.0.1:9898/ui`
+- Flatpak 版 Google Chrome 通过 `/etc/opt/chrome/policies/managed/proxy.json` 强制使用 `http://127.0.0.1:7890` 代理，需要重启 Chrome 后生效。

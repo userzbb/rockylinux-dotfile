@@ -337,6 +337,12 @@ if [[ -f "$MIHOMO_CONFIG" ]]; then
     fi
 fi
 
+if [[ -f "${SCRIPT_DIR}/etc/opt/chrome/policies/managed/proxy.json" ]]; then
+    sudo install -Dm644 \
+        "${SCRIPT_DIR}/etc/opt/chrome/policies/managed/proxy.json" \
+        /etc/opt/chrome/policies/managed/proxy.json
+fi
+
 echo
 echo "[8/10] 安装 mihomo 二进制、Geo 数据与 metacubexd 面板"
 MIHOMO_DIR="${HOME}/.config/mihomo"
