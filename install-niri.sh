@@ -175,7 +175,7 @@ if [[ -f "$NIRI_CONFIG" ]]; then
         sed -i '/^environment {/a\  XMODIFIERS "@im=fcitx"\n  GTK_IM_MODULE "wayland"\n  QT_IM_MODULE "wayland"\n  SDL_IM_MODULE "ibus"' "$NIRI_CONFIG"
     fi
     if ! grep -q 'http_proxy' "$NIRI_CONFIG" && grep -q '^environment {' "$NIRI_CONFIG"; then
-        sed -i '/^environment {/a\  http_proxy "http://127.0.0.1:7890"\n  https_proxy "http://127.0.0.1:7890"\n  no_proxy "localhost,127.0.0.1,::1"' "$NIRI_CONFIG"
+        sed -i '/^environment {/a\  http_proxy "http://127.0.0.1:7890"\n  https_proxy "http://127.0.0.1:7890"\n  all_proxy "socks5h://127.0.0.1:7891"\n  ALL_PROXY "socks5h://127.0.0.1:7891"\n  no_proxy "localhost,127.0.0.1,::1"' "$NIRI_CONFIG"
     fi
 fi
 

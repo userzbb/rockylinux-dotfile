@@ -127,6 +127,6 @@ sudo reboot
 - 如果目标机器无法直连 GitHub，需要先准备代理，或者手动下载 mihomo / zoxide / Nerd Font。
 - 代理环境变量已配置：
   - HTTP：`127.0.0.1:7890`
-  - SOCKS：`127.0.0.1:7891`
+  - SOCKS：`127.0.0.1:7891`（`all_proxy` / `ALL_PROXY`）
   - 控制面板：`http://127.0.0.1:9898/ui`
 - Flatpak 版 Google Chrome 通过 `/etc/opt/chrome/policies/managed/proxy.json` 强制使用 `http://127.0.0.1:7890` 代理，需要通过 `/etc/opt/chrome/policies/managed/downloads.json` 将下载目录设为 `~/Downloads`；两者都需要重启 Chrome 后生效。

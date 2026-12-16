@@ -170,6 +170,8 @@ environment {
   SDL_IM_MODULE "ibus"
   http_proxy "http://127.0.0.1:7890"
   https_proxy "http://127.0.0.1:7890"
+  all_proxy "socks5h://127.0.0.1:7891"
+  ALL_PROXY "socks5h://127.0.0.1:7891"
   no_proxy "localhost,127.0.0.1,::1"
 }
 hotkey-overlay {
