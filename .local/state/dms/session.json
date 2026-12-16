@@ -7,7 +7,7 @@
       }
     }
   },
-  "wallpaperPath": "/home/miku/Downloads/konata-izumi-qe.jpg",
+  "wallpaperPath": "__HOME__/.local/share/wallpapers/konata-izumi-qe.jpg",
   "repoMoveNoticeVersion": "v2.1.2",
   "terminalOverride": "ghostty",
   "launcherQueryHistory": [

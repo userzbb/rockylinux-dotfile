@@ -326,10 +326,20 @@ if [[ -f "${SCRIPT_DIR}/.local/state/dms/session.json" ]]; then
     mkdir -p "${HOME}/.local/state/dms"
     cp "${SCRIPT_DIR}/.local/state/dms/session.json" "${HOME}/.local/state/dms/session.json"
 fi
+if [[ -d "${SCRIPT_DIR}/.local/share/wallpapers" ]]; then
+    mkdir -p "${HOME}/.local/share/wallpapers"
+    cp -a "${SCRIPT_DIR}/.local/share/wallpapers/." "${HOME}/.local/share/wallpapers/"
+fi
 if [[ -f "${SCRIPT_DIR}/.cache/dms/dms-colors.json" ]]; then
     mkdir -p "${HOME}/.cache/dms"
     cp "${SCRIPT_DIR}/.cache/dms/dms-colors.json" "${HOME}/.cache/dms/dms-colors.json"
 fi
+escaped_home_deploy="$(printf '%s' "$HOME" | sed -e 's/[\\&|]/\\&/g')"
+for f in "${HOME}/.config/dms/settings.json" "${HOME}/.local/state/dms/session.json"; do
+    if [[ -f "$f" ]]; then
+        sed -i "s|__HOME__|${escaped_home_deploy}|g" "$f"
+    fi
+done
 for f in .zshrc .zprofile .zshrc.pre-oh-my-zsh; do
     if [[ -f "${SCRIPT_DIR}/${f}" ]]; then
         cp "${SCRIPT_DIR}/${f}" "${HOME}/${f}"

@@ -29,6 +29,7 @@
 │   ├── gtk-3.0 / gtk-4.0 / alacritty/  # DMS 生成的主题
 │   └── ...
 ├── .local/state/dms/session.json   # greeter 同步使用的 DMS 状态
+├── .local/share/wallpapers/konata-izumi-qe.jpg  # 桌面与锁屏壁纸
 ├── .cache/dms/dms-colors.json      # greeter 同步使用的 DMS 配色
 ├── .var/app/org.fcitx.Fcitx5/      # Fcitx5 Flatpak 配置
 └── etc/opt/chrome/policies/managed/proxy.json  # Flatpak Chrome 强制代理策略
