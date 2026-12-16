@@ -89,7 +89,7 @@ sudo reboot
 
 1. 安装基础工具（`wget`、`curl`、`git`、`gzip`、`unzip`、`tar`、`ca-certificates`），启用 EPEL、CRB、RPM Fusion Free 和 COPR 仓库
 2. 安装 niri、DMS、ghostty、zsh、yazi、ffmpeg、7zip、剪贴板工具、AMD GPU 固件、Flatpak、IBus 等依赖
-3. 下载 zoxide 和 JetBrainsMono Nerd Font
+3. 下载 zoxide、Maple Mono Normal NL NF CN（默认字体）和 JetBrainsMono Nerd Font（保留备用）
 4. 运行 `dms setup` 生成 niri / DMS / ghostty 基础配置
 5. 通过 Flatpak 安装 Fcitx5 + 中文输入法插件和 Google Chrome，使用宿主 Wayland socket 启动 Fcitx5 以启用原生 Wayland 输入法弹窗（光标附近跟随），并配置 IBus 回退、拼音配置和自启动
 6. 安装 zsh、Oh My Zsh 及插件（`fzf`、`zsh-autosuggestions`、`zsh-completions`、`zsh-history-substring-search`、`zsh-syntax-highlighting`），初始化 zoxide，并把默认 shell 设置为 zsh

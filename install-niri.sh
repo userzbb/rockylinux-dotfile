@@ -23,7 +23,7 @@ usage() {
   1. 先安装 wget、curl、git、gzip、unzip、tar、ca-certificates 等基础工具，
      再启用 EPEL、CRB、RPM Fusion Free、niri / danklinux / dms / ghostty / yazi COPR 仓库
   2. 安装 niri、DMS、ghostty、yazi 及官方推荐的 ffmpeg / 7zip / jq / fzf / zoxide /
-     Nerd Font 等依赖，以及 AMD GPU 固件、Mesa、PipeWire、XWayland 支持等
+     Maple Mono 与 JetBrainsMono Nerd Font 等依赖，以及 AMD GPU 固件、Mesa、PipeWire、XWayland 支持等
   3. 把当前用户加入 video、render 组
   4. 运行 dms setup 生成 niri + DMS + ghostty 基础配置
   5. 安装 Flatpak、IBus 桥接模块，并通过 Flatpak 安装 Fcitx5 + 中文输入法插件和 Google Chrome
@@ -105,6 +105,19 @@ sudo dnf install -y \
     file ffmpeg 7zip jq poppler-utils fd-find ripgrep fzf resvg ImageMagick wl-clipboard xclip \
     greetd greetd-selinux dms-greeter \
     flatpak ibus ibus-gtk3 ibus-gtk4
+
+# 字体：使用 Maple Mono Normal NL NF CN，保留 JetBrainsMono Nerd Font 作为备用
+mkdir -p "${HOME}/.local/share/fonts"
+if [[ ! -f "${HOME}/.local/share/fonts/maple-mono/MapleMonoNormalNL-NF-CN-Regular.ttf" ]]; then
+    echo "    下载 Maple Mono Normal NL NF CN"
+    tmpdir="$(mktemp -d)"
+    mkdir -p "${HOME}/.local/share/fonts/maple-mono"
+    curl -fL --retry 3 -o "${tmpdir}/MapleMono.zip" \
+        "https://github.com/subframe7536/maple-font/releases/download/v7.9/MapleMonoNormalNL-NF-CN-unhinted.zip"
+    unzip -q -o "${tmpdir}/MapleMono.zip" \
+        -d "${HOME}/.local/share/fonts/maple-mono"
+    rm -rf "$tmpdir"
+fi
 
 # Yazi 官方推荐的额外依赖：zoxide 与 Nerd Font
 mkdir -p "${HOME}/.local/bin"
