@@ -224,6 +224,10 @@ window-rule {
     default-column-width {}
 }
 window-rule {
+    match app-id="^com\\.mitchellh\\.ghostty$"
+    draw-border-with-background false
+}
+window-rule {
     match app-id=r#"^org\.gnome\."#
     draw-border-with-background false
     geometry-corner-radius 12
@@ -290,3 +294,4 @@ include optional=true "dms/binds.kdl"
 include optional=true "dms/outputs.kdl"
 include optional=true "dms/cursor.kdl"
 include optional=true "dms/input.kdl"
+include "dms/windowrules.kdl"

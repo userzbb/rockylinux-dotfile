@@ -22,6 +22,7 @@
 │   ├── niri/                       # niri 配置 + DMS 生成的配置
 │   ├── dms/settings.json           # DMS 设置
 │   ├── ghostty/                    # Ghostty 配置与 DMS 主题
+│   ├── yazi/                       # Yazi 配置与 Catppuccin Mocha 主题
 │   ├── mihomo/config.yaml          # 通用 mihomo 配置模板
 │   ├── systemd/user/mihomo.service # mihomo 用户服务
 │   ├── environment.d/              # Fcitx5 / IBus 环境变量

@@ -47,7 +47,11 @@
         "memUsage",
         "notificationButton",
         "battery",
-        "controlCenterButton"
+        "controlCenterButton",
+        {
+          "id": "colorPicker",
+          "enabled": false
+        }
       ],
       "spacing": 4,
       "innerPadding": 2,
@@ -117,5 +121,8 @@
   "lockScreenFontFamily": "Maple Mono Normal NL NF CN",
   "notepadFontFamily": "Maple Mono Normal NL NF CN",
   "launchPrefix": "",
-  "lockScreenWallpaperPath": "__HOME__/.local/share/wallpapers/konata-izumi-qe.jpg"
+  "lockScreenWallpaperPath": "__HOME__/.local/share/wallpapers/konata-izumi-qe.jpg",
+  "buttonColorMode": "primary",
+  "currentThemeName": "blue",
+  "springBounce": 1
 }

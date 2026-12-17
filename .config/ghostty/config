@@ -1,14 +1,17 @@
 # Font Configuration
 font-family = Maple Mono Normal NL NF CN
-font-size = 12
+font-size = 16
 
 # Window Configuration
 window-theme = ghostty
-window-decoration = false
+window-decoration = none
 window-padding-x = 12
-window-padding-y = 12
-background-opacity = 1.0
+window-padding-y = 8
+background-opacity = 0.85
 background-blur-radius = 32
+
+#theme
+theme = Catppuccin Mocha
 
 # Cursor Configuration
 cursor-style = block
@@ -48,6 +51,3 @@ keybind = shift+enter=text:\n
 
 # Rando stuff
 gtk-single-instance = true
-
-# Dank color generation
-theme = dankcolors

@@ -10,10 +10,24 @@
   "wallpaperPath": "__HOME__/.local/share/wallpapers/konata-izumi-qe.jpg",
   "repoMoveNoticeVersion": "v2.1.2",
   "terminalOverride": "ghostty",
+  "lastPlayerIdentity": "Chrome",
+  "locale": "zh_CN",
+  "timeLocale": "zh_CN",
+  "launcherLastQuery": "s",
   "launcherQueryHistory": [
+    "s",
+    "se",
+    "zed",
+    "设置",
+    "na",
+    "or",
+    "orc",
+    "orca",
+    "we",
+    "mag",
+    "qq",
     "a",
-    "fci",
-    "se"
+    "fci"
   ],
   "configVersion": 7
 }
