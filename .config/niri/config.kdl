@@ -267,6 +267,18 @@ window-rule {
     open-floating true
     open-focused false
 }
+
+// Global application window transparency (compositor-level, works for Wayland and XWayland apps).
+// Ghostty, Fcitx5 candidate window and DMS windows keep their own opacity/legibility settings.
+window-rule {
+    exclude app-id="^fcitx$"
+    exclude app-id="^com\\.mitchellh\\.ghostty$"
+    exclude app-id="^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"
+    opacity 0.90
+    background-effect {
+        blur true
+    }
+}
 debug {
     honor-xdg-activation-with-invalid-serial
 }
