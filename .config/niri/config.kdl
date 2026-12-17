@@ -276,7 +276,7 @@ window-rule {
     exclude app-id="^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"
     opacity 0.85
     background-effect {
-        blur true
+        blur false
     }
 }
 debug {
