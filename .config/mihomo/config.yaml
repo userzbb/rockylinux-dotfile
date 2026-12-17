@@ -13,9 +13,34 @@ unified-delay: true
 hosts:
   time.facebook.com: 17.253.84.125
   time.android.com: 17.253.84.125
+tun:
+  enable: true
+  stack: gvisor
+  device: Mihomo
+  auto-route: true
+  auto-detect-interface: true
+  strict-route: true
+  mtu: 1500
+  dns-hijack:
+    - any:53
+    - tcp://any:53
 dns:
   enable: true
   use-hosts: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - "*.lan"
+    - "*.local"
+    - "*.localdomain"
+    - "+.local"
+    - "+.msftconnecttest.com"
+    - "+.msftncsi.com"
+    - "+.ntp.org"
+    - "time.*.com"
+    - "time.*.apple.com"
+    - "time-ios.apple.com"
+    - "time-macos.apple.com"
   default-nameserver:
     - 119.29.29.29
     - 223.5.5.5

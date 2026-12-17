@@ -115,6 +115,8 @@ bindkey '^[OB' history-substring-search-down
 # Example aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
+alias t="tmux"
+
 function y() {
 	local tmp cwd; tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
 	command yazi "$@" --cwd-file="$tmp"
@@ -125,8 +127,12 @@ function y() {
 
 export EDITOR=vim
 export VISUAL=vim
-export http_proxy="http://127.0.0.1:7890"
-export https_proxy="http://127.0.0.1:7890"
-export all_proxy="socks5h://127.0.0.1:7891"
-export ALL_PROXY="socks5h://127.0.0.1:7891"
-export no_proxy="localhost,127.0.0.1,::1"
+
+# bun completions
+[ -s "/home/miku/.bun/_bun" ] && source "/home/miku/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"

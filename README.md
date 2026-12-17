@@ -6,7 +6,7 @@
 - [DMS（Dux Modular Shell）](https://github.com/duxlabs-dev/dux-shell)
 - [ghostty](https://ghostty.org/) 终端
 - [Fcitx5](https://fcitx-im.org/) 中文输入法（Flatpak）
-- [mihomo](https://github.com/MetaCubeX/mihomo) 代理与 metacubexd 面板
+- [mihomo](https://github.com/MetaCubeX/mihomo) TUN 透明代理与 metacubexd 面板
 - [yazi](https://yazi-rs.github.io/) 终端文件管理器
 - [Oh My Zsh](https://ohmyz.sh/) 及常用插件
 - greetd + dms-greeter 图形登录界面
@@ -33,7 +33,7 @@
 ├── .local/share/wallpapers/konata-izumi-qe.jpg  # 桌面与锁屏壁纸
 ├── .cache/dms/dms-colors.json      # greeter 同步使用的 DMS 配色
 ├── .var/app/org.fcitx.Fcitx5/      # Fcitx5 Flatpak 配置
-└── etc/opt/chrome/policies/managed/proxy.json  # Flatpak Chrome 强制代理策略
+└── etc/opt/chrome/policies/managed/downloads.json  # Flatpak Chrome 下载目录策略
 ```
 
 ## 环境要求
@@ -96,7 +96,7 @@ sudo reboot
 5. 通过 Flatpak 安装 Fcitx5 + 中文输入法插件和 Google Chrome，使用宿主 Wayland socket 启动 Fcitx5 以启用原生 Wayland 输入法弹窗（光标附近跟随），并配置 IBus 回退、拼音配置和自启动
 6. 安装 zsh、Oh My Zsh 及插件（`fzf`、`zsh-autosuggestions`、`zsh-completions`、`zsh-history-substring-search`、`zsh-syntax-highlighting`），初始化 zoxide，并把默认 shell 设置为 zsh
 7. 提示输入 mihomo 订阅地址和 secret，部署 dotfile 并替换 `__SUBSCRIPTION_URL__` / `__MIHOMO_SECRET__`
-8. 下载 mihomo 二进制、Geo 数据库和 metacubexd 面板，启用 `mihomo.service`
+8. 下载 mihomo 二进制、Geo 数据库和 metacubexd 面板，为二进制设置 `CAP_NET_ADMIN` / `CAP_NET_RAW` 能力，启用 TUN 模式的 `mihomo.service`
 9. 启用 `dms.service`，配置 `greetd + dms-greeter`
 10. 校验 niri 配置并输出安装结果
 
@@ -126,8 +126,14 @@ sudo reboot
   systemctl --user restart mihomo.service
   ```
 - 如果目标机器无法直连 GitHub，需要先准备代理，或者手动下载 mihomo / zoxide / Nerd Font。
-- 代理环境变量已配置：
-  - HTTP：`127.0.0.1:7890`
-  - SOCKS：`127.0.0.1:7891`（`all_proxy` / `ALL_PROXY`）
+- mihomo 使用 TUN 透明代理：
+  - TUN 网卡：`Mihomo`
+  - DNS 劫持：`any:53` / `tcp://any:53`，fake-ip 范围 `198.18.0.0/16`
+  - 自动路由、自动检测出口网卡，保留局域网直连
+  - 不再配置 `http_proxy` / `https_proxy` / `all_proxy` 等系统代理环境变量
+  - 不再安装 Chrome 强制代理策略；Flatpak 版 Google Chrome 通过 `/etc/opt/chrome/policies/managed/downloads.json` 将下载目录设为 `~/Downloads`，需要重启 Chrome 后生效
   - 控制面板：`http://127.0.0.1:9898/ui`
-- Flatpak 版 Google Chrome 通过 `/etc/opt/chrome/policies/managed/proxy.json` 强制使用 `http://127.0.0.1:7890` 代理，需要通过 `/etc/opt/chrome/policies/managed/downloads.json` 将下载目录设为 `~/Downloads`；两者都需要重启 Chrome 后生效。
+- `mihomo` 二进制需要 `CAP_NET_ADMIN` 和 `CAP_NET_RAW` 才能创建 TUN 网卡；安装脚本已通过 `setcap` 自动设置。如果手动更新二进制，需要重新执行：
+  ```bash
+  sudo setcap cap_net_admin,cap_net_raw+ep ~/.config/mihomo/clash-linux
+  ```

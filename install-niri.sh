@@ -29,7 +29,7 @@ usage() {
   5. 安装 Flatpak、IBus 桥接模块，并通过 Flatpak 安装 Fcitx5 + 中文输入法插件和 Google Chrome
   6. 安装 zsh、Oh My Zsh 及其插件，并设置默认 shell 为 zsh
   7. 提示输入 Mihomo 订阅地址与控制面板 secret，部署 .dotfile 配置（含 .zshrc/.zprofile）并替换占位符
-  8. 下载安装 mihomo 二进制、Geo 数据库、metacubexd 面板并启用 mihomo.service
+  8. 下载安装 mihomo 二进制、Geo 数据库、metacubexd 面板，赋予 TUN 所需能力并启用 mihomo.service
   9. 启用 dms.service，并配置 greetd + dms-greeter 图形登录界面
  10. 检查安装结果与 niri 配置
 EOF
@@ -102,7 +102,7 @@ sudo dnf install -y \
     xwayland-satellite \
     google-noto-sans-cjk-sc-fonts dejavu-sans-mono-fonts \
     ghostty zsh yazi \
-    file ffmpeg 7zip jq poppler-utils fd-find ripgrep fzf resvg ImageMagick wl-clipboard xclip \
+    file ffmpeg 7zip jq poppler-utils fd-find ripgrep fzf resvg ImageMagick wl-clipboard xclip libcap \
     greetd greetd-selinux dms-greeter \
     flatpak ibus ibus-gtk3 ibus-gtk4
 
@@ -173,9 +173,6 @@ NIRI_CONFIG="${HOME}/.config/niri/config.kdl"
 if [[ -f "$NIRI_CONFIG" ]]; then
     if ! grep -q 'XMODIFIERS' "$NIRI_CONFIG" && grep -q '^environment {' "$NIRI_CONFIG"; then
         sed -i '/^environment {/a\  XMODIFIERS "@im=fcitx"\n  GTK_IM_MODULE "wayland"\n  QT_IM_MODULE "wayland"\n  SDL_IM_MODULE "ibus"' "$NIRI_CONFIG"
-    fi
-    if ! grep -q 'http_proxy' "$NIRI_CONFIG" && grep -q '^environment {' "$NIRI_CONFIG"; then
-        sed -i '/^environment {/a\  http_proxy "http://127.0.0.1:7890"\n  https_proxy "http://127.0.0.1:7890"\n  all_proxy "socks5h://127.0.0.1:7891"\n  ALL_PROXY "socks5h://127.0.0.1:7891"\n  no_proxy "localhost,127.0.0.1,::1"' "$NIRI_CONFIG"
     fi
 fi
 
@@ -364,6 +361,7 @@ fi
 if [[ -d "${SCRIPT_DIR}/etc/opt/chrome/policies/managed" ]]; then
     mkdir -p "${HOME}/Downloads"
     sudo install -d -m755 /etc/opt/chrome/policies/managed
+    sudo rm -f /etc/opt/chrome/policies/managed/proxy.json
     escaped_home="$(printf '%s' "$HOME" | sed -e 's/[\\&|]/\\&/g')"
     for policy in "${SCRIPT_DIR}/etc/opt/chrome/policies/managed"/*.json; do
         [[ -f "$policy" ]] || continue
@@ -386,6 +384,12 @@ if [[ ! -x "${MIHOMO_DIR}/clash-linux" ]] || ! "${MIHOMO_DIR}/clash-linux" -v 2>
     gzip -dc "${tmpdir}/mihomo.gz" > "${MIHOMO_DIR}/clash-linux"
     chmod 0755 "${MIHOMO_DIR}/clash-linux"
     rm -rf "$tmpdir"
+fi
+
+if command -v setcap >/dev/null 2>&1; then
+    sudo setcap cap_net_admin,cap_net_raw+ep "${MIHOMO_DIR}/clash-linux"
+else
+    echo "警告: 未找到 setcap，请安装 libcap 并手动执行: sudo setcap cap_net_admin,cap_net_raw+ep ${MIHOMO_DIR}/clash-linux" >&2
 fi
 
 if [[ ! -s "${MIHOMO_DIR}/Country.mmdb" ]]; then
@@ -466,9 +470,9 @@ cat <<EOF
       Mod+X               -> 电源菜单
       Mod+Shift+Slash     -> 快捷键面板
   - 中文输入法: Fcitx5（Flatpak），Ctrl+Space 切换中英文
-  - mihomo:
-      HTTP 代理  127.0.0.1:7890
-      SOCKS 代理 127.0.0.1:7891
+  - mihomo（TUN 模式）:
+      TUN 网卡   Mihomo
+      DNS 劫持   any:53（fake-ip 198.18.0.0/16）
       控制面板   http://127.0.0.1:9898/ui
       服务管理   systemctl --user status mihomo.service
   - 若安装时未输入订阅地址，请编辑:
