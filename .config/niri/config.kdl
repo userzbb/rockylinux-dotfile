@@ -274,7 +274,7 @@ window-rule {
     exclude app-id="^fcitx$"
     exclude app-id="^com\\.mitchellh\\.ghostty$"
     exclude app-id="^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"
-    opacity 0.90
+    opacity 0.85
     background-effect {
         blur true
     }
